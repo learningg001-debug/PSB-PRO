@@ -1,3 +1,13 @@
-# Bantu Beres — PSB Pro
-
-Standalone admission SaaS. Master Plan v1.0. Source development in progress; no live database or deployment configured.
+# PSB Pro — Bantu Beres
+Independent school admissions SaaS, Master Plan v1.0. Next.js App Router, PostgreSQL/Neon, React, Tailwind, Zod. No AI dependencies or API-key menu.
+## Run
+Node 22 recommended. npm install, npm test, npm run build, npm run dev. Import this repository into Vercel yourself. Never reuse another app's database. Set DATABASE_URL with SSL; application uses an additive migration under a PostgreSQL advisory lock on first DB access. The migration creates 16 tables. An explicit migration command is available. No production project is created by this source.
+## Environment
+- DATABASE_URL: dedicated Neon database URL, schema DDL permission for initial setup.
+- NEON_AUTH_URL and APP_ORIGIN: enable Neon Auth email OTP on same project, configure the trusted deployed origin. Native sign-in OTP is used only for recovery, provider tokens discarded, no plaintext OTP stored. If unset, recovery fails explicitly; never simulate delivery. Test real receipt and verification with your own email. Neon Auth shared sender is not production assurance; configure production sender.
+- S3_BUCKET, S3_REGION, S3_ENDPOINT (optional), S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY: private S3-compatible bucket with least-privilege credentials. No public ACL. Without these, document upload fails explicitly. 3 MB maximum per file; MIME/header check, not antivirus.
+- SESSION_SECRET reserved for future signing; random opaque sessions currently use SHA-256 token hashes, HttpOnly cookies and expiry.
+## Features
+School self-registration without registration code, username login, account settings/logout, school-specific applicant registration, staff account creation, periods/waves/program quotas, document upload and staff verification, application status history, score ranking recommendation, manual final decision and private publication, applicant confirmation and staff verification of reenrollment, paginated applicant search, CSV download, general announcements, guide, light/dark mode.
+## Release gates
+Not production-certified. No Neon or Vercel connected by this work. Verify migration in a dedicated staging database; cross-tenant integration tests, browser E2E, OTP delivery, storage, rate-limiting/load test, backup/restore, accessibility and school privacy policy. Queries explicitly scope by school and owner with composite foreign keys; PostgreSQL RLS/dedicated runtime role still pending (do not expose connection string). Date/time inputs currently labeled UTC; NISN required and KK/Akta required provisional defaults. Ranking recommendations are not automatic decisions. Fixed form, individual publication, CSV only. Payment table is reserved; payment workflow, configurable forms/documents, Excel/PDF, archive, restore, bulk operations and object lifecycle/virus scan are not complete. Account registration email not verified until recovery; add email verification and anti-abuse controls before sale. Logo is a text mark consistent with referenced Bantu Beres UI, official asset not supplied. School slug is editable only at registration. 

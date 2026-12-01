@@ -1,0 +1,1 @@
+import {db} from '../lib/db.mjs';const q=await db();console.log('Migration completed on configured PSB database');await q.end();

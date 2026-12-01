@@ -1,0 +1,5 @@
+import {db} from '../../../lib/db.mjs';
+import {currentUser} from '../../../lib/auth.mjs';
+import {staff,csvCell,labels} from '../../../lib/domain.mjs';
+export const dynamic='force-dynamic';
+export async function GET(){const a=await currentUser();if(!staff(a))return new Response('Forbidden',{status:403});const q=await db();const rows=await q`SELECT registration_no,full_name,nisn,origin_school,status,score FROM applications WHERE school_id=${a.school_id} ORDER BY created_at,id LIMIT 10001`;if(rows.length>10000)return new Response('Gunakan ekspor batch untuk data di atas 10.000',{status:413});const content='\uFEFF'+[['Nomor','Nama','NISN','Asal sekolah','Status','Nilai'],...rows.map(r=>[r.registration_no,r.full_name,r.nisn,r.origin_school,labels[r.status],r.score])].map(x=>x.map(csvCell).join(',')).join('\r\n');return new Response(content,{headers:{'content-type':'text/csv; charset=utf-8','content-disposition':'attachment; filename="psb-pendaftar.csv"','cache-control':'private, no-store'}});}
