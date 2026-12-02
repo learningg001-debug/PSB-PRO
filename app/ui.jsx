@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import {logout} from './actions';
-export function Brand(){return <Link href="/" className="brand"><span className="brandmark">B</span><span><b>PSB Pro</b><small>Bantu Beres</small></span></Link>;}
+import {PendingButton} from './pending-button';
+export function Brand(){return <Link href="/" className="brand"><img className="brandmark" src="/brand.svg" width="42" height="42" alt="Logo Bantu Beres"/><span><b>PSB Pro</b><small>Bantu Beres</small></span></Link>;}
 export function Field({name,label,type='text',value,required=true,...props}){return <label className="field"><span>{label}</span><input name={name} type={type} defaultValue={value??undefined} required={required} {...props}/></label>;}
 export function Select({name,label,options,value}){return <label className="field"><span>{label}</span><select name={name} defaultValue={value||''} required><option value="" disabled>Pilih {label.toLowerCase()}</option>{options.map(x=><option key={x.id} value={x.id}>{x.name||x.title}</option>)}</select></label>;}
-export function Submit({children='Simpan',...p}){return <button className="button primary" {...p}>{children}</button>;}
+export function Submit({children='Simpan',...p}){return <PendingButton {...p}>{children}</PendingButton>;}
 export function ErrorBox({error}){return error?<div role="alert" className="alert">{String(error).slice(0,180)}</div>:null;}
 export function Badge({children}){return <span className="badge">{children}</span>;}
 export function Heading({title,subtitle,action}){return <header className="page-heading"><div><h1>{title}</h1><p>{subtitle}</p></div>{action}</header>;}

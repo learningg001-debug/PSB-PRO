@@ -19,3 +19,11 @@ test('CSV escapes quotes',()=>assert.equal(csvCell('a"b'),'"a""b"'));
 test('fake document type rejected',()=>assert.throws(()=>validUpload('fake.pdf','application/pdf',Buffer.from('<html>'))));
 test('valid PDF header accepted',()=>assert.equal(validUpload('a.pdf','application/pdf',Buffer.from('%PDF-1.7')),'a.pdf'));
 test('credentials reject weak password',()=>assert.equal(credentials.safeParse({username:'test',email:'t@example.com',password:'123'}).success,false));
+
+import {parseWibDate,rawPassword,parseScore} from '../lib/domain.mjs';
+test('password keeps leading and trailing spaces exactly',()=>assert.equal(rawPassword(' pass phrase '),' pass phrase '));
+test('empty password rejected',()=>assert.throws(()=>rawPassword('')));
+test('WIB local time converts to UTC correctly',()=>assert.equal(parseWibDate('2026-12-02T08:30').toISOString(),'2026-12-02T01:30:00.000Z'));
+test('invalid calendar date rejected',()=>assert.throws(()=>parseWibDate('2026-02-30T08:30')));
+test('empty score rejected, zero is valid',()=>{assert.throws(()=>parseScore(''));assert.equal(parseScore('0'),0)});
+test('blank ranked score rejected',()=>assert.throws(()=>rankApplicants([{id:'a',score:'',submitted_at:'2026-12-01'}],1)));
